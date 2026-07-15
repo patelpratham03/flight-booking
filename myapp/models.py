@@ -1,0 +1,28 @@
+from django.db import models
+
+# Create your models here.
+class details_of_booking(models.Model):
+    name=models.CharField(max_length=10)
+    lastname=models.CharField(max_length=10)
+    email=models.EmailField()
+    phonenumber=models.BigIntegerField()
+    typeoftrip=models.CharField(max_length=20,null=True)
+    travelclass=models.CharField(max_length=20,null=True)
+    departurecountry=models.CharField(max_length=20,null=True)
+    destinationcountry=models.CharField(max_length=20,null=True)
+    datedeparture=models.CharField(max_length=20,null=True)
+    timedeparture=models.CharField(max_length=20,null=True)
+    datereturn=models.CharField(max_length=20,null=True)
+    timereturn=models.CharField(max_length=10,null=True)
+    airport=models.CharField(max_length=10,null=True)
+    luggage=models.CharField(max_length=10,null=True)
+    airlinename=models.CharField(max_length=10,null=True)
+    flightnumber=models.BigIntegerField(null=True)
+    adults=models.CharField(max_length=10,null=True)
+    children=models.CharField(max_length=10,null=True)
+    hotel=models.CharField(max_length=10,null=True)
+    pickup=models.CharField(max_length=10,null=True)
+    passportnumber=models.CharField(max_length=30,null=True)
+    passportex=models.CharField(max_length=20,null=True)
+    msg=models.TextField(null=True)
+    datetime=models.DateTimeField(auto_now_add=True,null=True)

@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+	--bg-cosmic: #070913;
+	--bg-card: rgba(15, 23, 42, 0.65);
+	--bg-card-hover: rgba(30, 41, 59, 0.8);
+	--border-color: rgba(255, 255, 255, 0.08);
+	--border-focus: rgba(6, 182, 212, 0.4);
+	
+	--primary: #06B6D4;        /* Electric Cyan */
+	--primary-hover: #0891B2;
+	--accent-gold: #F59E0B;    /* Amber Gold for branding */
+	--text-main: #F8FAFC;
+	--text-muted: #94A3B8;
+	
+	--font-body: 'Plus Jakarta Sans', sans-serif;
+	--transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+	--shadow-glow: 0 0 30px rgba(6, 182, 212, 0.15);
+	--shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: var(--bg-cosmic);
+	color: var(--text-main);
+	font-family: var(--font-body);
+	line-height: 1.6;
+	min-height: 100vh;
+	background-image: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+	                  radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+	padding: 3rem 1.5rem;
+}
+
+/* Header Text styling */
+.header-w3ls {
+	font-family: 'Playfair Display', serif;
+	font-size: 3.2rem;
+	font-weight: 700;
+	text-align: center;
+	margin-bottom: 2.5rem;
+	color: #FFF;
+	letter-spacing: -0.5px;
+	text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.header-w3ls span {
+	color: var(--primary);
+	background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* Form Container */
+.appointment-w3 {
+	background: var(--bg-card);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid var(--border-color);
+	border-radius: 28px;
+	padding: 3.5rem;
+	max-width: 900px;
+	margin: 0 auto;
+	box-shadow: var(--shadow-lg);
+	transition: var(--transition-smooth);
+}
+
+.appointment-w3:hover {
+	border-color: rgba(6, 182, 212, 0.2);
+	box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+/* Section Headings */
+h2, h3 {
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: #FFF;
+	margin-bottom: 1.8rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid rgba(6, 182, 212, 0.3);
+	display: inline-block;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+}
+
+.personal, .information, .passport {
+	margin-bottom: 3.5rem;
+}
+
+/* Layout Grid Row */
+.main {
+	display: flex;
+	gap: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+	.main {
+		flex-direction: column;
+		gap: 1.2rem;
+	}
+	.appointment-w3 {
+		padding: 2rem 1.5rem;
+	}
+	.header-w3ls {
+		font-size: 2.2rem;
+	}
+}
+
+.form-left-w3l, .form-right-w3ls {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+/* Form Control Elements */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="time"],
+input[type="tel"],
+select,
+textarea {
+	width: 100%;
+	background: rgba(15, 23, 42, 0.5);
+	border: 1.5px solid var(--border-color);
+	border-radius: 12px;
+	padding: 0.9rem 1.2rem;
+	color: #FFF;
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	font-weight: 500;
+	transition: var(--transition-smooth);
+	outline: none;
+}
+
+/* Placeholder styling */
+input::placeholder, textarea::placeholder {
+	color: var(--text-muted);
+	opacity: 0.7;
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: var(--primary);
+	background: rgba(15, 23, 42, 0.8);
+	box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+}
+
+select {
+	cursor: pointer;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1.2rem center;
+	background-size: 1.2rem;
+	padding-right: 2.5rem;
+}
+
+select option {
+	background: #0F172A;
+	color: #FFF;
+}
+
+/* Message Box */
+.form-control-w3l {
+	margin-bottom: 2.5rem;
+}
+
+textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Submission Button */
+.btnn input[type="submit"] {
+	background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+	color: #FFF;
+	font-size: 1.05rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	border: none;
+	border-radius: 14px;
+	padding: 1.1rem;
+	cursor: pointer;
+	width: 100%;
+	transition: var(--transition-smooth);
+	box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+}
+
+.btnn input[type="submit"]:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 15px 30px rgba(6, 182, 212, 0.35);
+	filter: brightness(1.15);
+}
+
+.copy {
+	text-align: center;
+	margin-top: 3.5rem;
+	color: var(--text-muted);
+	font-size: 0.85rem;
+}
+
+.copy a {
+	color: var(--primary);
+	text-decoration: none;
+	font-weight: 600;
+	transition: var(--transition-smooth);
+}
+
+.copy a:hover {
+	color: #6366F1;
+}
+
+/* --- digital Boarding Pass layout (submit.html) --- */
+.ticket-container {
+	max-width: 750px;
+	margin: 0 auto;
+}
+
+.ticket {
+	background: var(--bg-card);
+	border: 1px solid var(--border-color);
+	border-radius: 24px;
+	overflow: hidden;
+	box-shadow: var(--shadow-lg);
+	backdrop-filter: blur(16px);
+}
+
+.ticket-header {
+	background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+	border-bottom: 1.5px dashed rgba(255, 255, 255, 0.1);
+	padding: 2rem;
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* Semi-circular cuts on ticket edges */
+.ticket-header::before, .ticket-header::after {
+	content: '';
+	position: absolute;
+	bottom: -12px;
+	width: 24px;
+	height: 24px;
+	background: var(--bg-cosmic);
+	border-radius: 50%;
+	border: 1px solid var(--border-color);
+	z-index: 10;
+}
+
+.ticket-header::before { left: -13px; }
+.ticket-header::after { right: -13px; }
+
+.ticket-brand {
+	font-family: 'Playfair Display', serif;
+	font-weight: 700;
+	font-size: 1.6rem;
+	color: #FFF;
+}
+
+.ticket-brand span {
+	color: var(--primary);
+}
+
+.ticket-body {
+	padding: 2.5rem 2rem;
+}
+
+.flight-destinations {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 2.5rem;
+}
+
+.dest-code {
+	font-size: 2.2rem;
+	font-weight: 800;
+	color: #FFF;
+	line-height: 1;
+}
+
+.dest-name {
+	font-size: 0.85rem;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	margin-top: 0.3rem;
+}
+
+.flight-icon-divider {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	position: relative;
+}
+
+.flight-icon-divider::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 10%;
+	right: 10%;
+	border-top: 2px dashed rgba(255, 255, 255, 0.15);
+	z-index: 1;
+}
+
+.flight-icon-divider i {
+	background: #0F172A;
+	color: var(--primary);
+	padding: 0.5rem;
+	border-radius: 50%;
+	border: 1px solid var(--border-color);
+	z-index: 2;
+	transform: rotate(90deg);
+}
+
+.details-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2rem 1.5rem;
+	margin-bottom: 3rem;
+}
+
+@media (max-width: 576px) {
+	.details-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.flight-destinations {
+		flex-direction: column;
+		gap: 1.5rem;
+		text-align: center;
+	}
+	.flight-icon-divider {
+		display: none;
+	}
+}
+
+.grid-item {
+	display: flex;
+	flex-direction: column;
+}
+
+.grid-label {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--text-muted);
+	margin-bottom: 0.25rem;
+}
+
+.grid-val {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #FFF;
+}
+
+.barcode-area {
+	border-top: 1.5px dashed rgba(255, 255, 255, 0.1);
+	padding-top: 2.5rem;
+	text-align: center;
+}
+
+.barcode {
+	background: #FFF;
+	padding: 1.5rem 2rem;
+	border-radius: 12px;
+	display: inline-block;
+	max-width: 100%;
+}
+
+/* Make HTML5 date/time picker calendar and clock icons highly visible (white/cyan) */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1) sepia(1) saturate(5) hue-rotate(175deg);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}

@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FlightEase | Luxury Flight Booking Portal</title>
+	
+	<!-- Stylesheets -->
+	<link href="{% static 'CSS/style.css' %}?v=1.3" rel="stylesheet" type="text/css" media="all">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+	<h1 class="header-w3ls">
+		Flight<span>Ease</span>
+	</h1>
+
+	<div class="appointment-w3">
+		<form action="/submit" method="post">
+			{% csrf_token %}
+			
+			<!-- Section 1: Personal Details -->
+			<div class="personal">
+				<h2><i class="fas fa-user-circle text-gold me-2"></i>Personal Details</h2>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">First Name</label>
+						<input type="text" name="name" placeholder="John" required="">
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Last Name</label>
+						<input type="text" name="lastname" placeholder="Doe" required="">
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Email Address</label>
+						<input type="email" name="email" placeholder="john.doe@example.com" required="">
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Phone Number</label>
+						<input type="tel" name="phonenumber" placeholder="10-Digit Mobile" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit Indian phone number starting with 6-9" required="">
+					</div>
+				</div>
+			</div>
+
+			<!-- Section 2: Trip Information -->
+			<div class="information">
+				<h3><i class="fas fa-plane-departure text-gold me-2"></i> Trip Information</h3>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Type Of Trip</label>
+						<select name="typeoftrip" required="">
+							<option value="">Choose trip...</option>
+							<option value="One Way">One Way</option>
+							<option value="Round Way">Round Way</option>
+							<option value="Hourly">Hourly</option>
+						</select>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Travel Class</label>
+						<select name="travelclass" required="">
+							<option value="">Choose class...</option>
+							<option value="Economy Class">Economy Class</option>
+							<option value="First Class">First Class</option>
+							<option value="Business Class">Business Class</option>
+							<option value="Premium Class">Premium Class</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Departure Country</label>
+						<select name="departurecountry" required="">
+							<option value="">Select departure...</option>
+							<option value="India">India</option>
+							<option value="Oman">Oman</option>
+							<option value="Australia">Australia</option>
+							<option value="America">America</option>
+							<option value="London">London</option>
+							<option value="Canada">Canada</option>
+							<option value="Srilanka">Srilanka</option>
+						</select>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Destination Country</label>
+						<select name="destinationcountry" required="">
+							<option value="">Select destination...</option>
+							<option value="Oman">Oman</option>
+							<option value="Australia">Australia</option>
+							<option value="America">America</option>
+							<option value="London">London</option>
+							<option value="Canada">Canada</option>
+							<option value="Srilanka">Srilanka</option>
+							<option value="Singapore">Singapore</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Departure Date & Time</label>
+						<div style="display: flex; gap: 0.5rem;">
+							<input name="datedeparture" type="date" required="" style="flex: 2;">
+							<input name="timedeparture" type="time" required="" style="flex: 1;">
+						</div>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Return Date & Time</label>
+						<div style="display: flex; gap: 0.5rem;">
+							<input name="datereturn" type="date" required="" style="flex: 2;">
+							<input name="timereturn" type="time" required="" style="flex: 1;">
+						</div>
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Preferred Airport</label>
+						<select name="airport" required="">
+							<option value="">Select airport...</option>
+							<option value="Indira Gandhi Int'l Airport (DEL)">Indira Gandhi Int'l Airport (DEL)</option>
+							<option value="Chhatrapati Shivaji Int'l Airport (BOM)">Chhatrapati Shivaji Int'l Airport (BOM)</option>
+							<option value="London Heathrow Airport (LHR)">London Heathrow Airport (LHR)</option>
+							<option value="John F. Kennedy Int'l Airport (JFK)">John F. Kennedy Int'l Airport (JFK)</option>
+							<option value="Sydney Kingsford Smith Airport (SYD)">Sydney Kingsford Smith Airport (SYD)</option>
+						</select>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Number Of Luggage Bags</label>
+						<select name="luggage" required="">
+							<option value="">Select bags...</option>
+							<option value="1">1 Cabin Bag</option>
+							<option value="2">2 Bags (Standard Check-in)</option>
+							<option value="3">3 Bags (Heavy Luggage)</option>
+							<option value="4">4 Bags</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Airline Carrier</label>
+						<input type="text" name="airlinename" placeholder="e.g. Emirates" required="">
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Flight Number</label>
+						<input type="text" name="flightnumber" placeholder="e.g. 509" required="">
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Adult Passengers (12+ yrs)</label>
+						<select name="adults" required="">
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5+</option>
+						</select>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Child Passengers (2-11 yrs)</label>
+						<select name="children" required="">
+							<option value="0">0</option>
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4+</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Preferred Hotel Brand</label>
+						<select name="hotel" required="">
+							<option value="None">No hotel needed</option>
+							<option value="Marriott International">Marriott International</option>
+							<option value="Hilton Hotels & Resorts">Hilton Hotels & Resorts</option>
+							<option value="Hyatt Hotels Corporation">Hyatt Hotels Corporation</option>
+							<option value="Taj Hotels & Resorts">Taj Hotels & Resorts</option>
+						</select>
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Ground Pickup Transportation</label>
+						<select name="pickup" required="">
+							<option value="No pickup">No ground pickup</option>
+							<option value="Executive Sedan (Car)">Executive Sedan (Car)</option>
+							<option value="Cab Taxi">Standard Cab Taxi</option>
+							<option value="Airport Shuttle Bus">Airport Shuttle Bus</option>
+						</select>
+					</div>
+				</div>
+			</div>
+
+			<!-- Section 3: Passport & Traveler's Details -->
+			<div class="passport">
+				<h3><i class="fas fa-passport text-gold me-2"></i>  Traveler's Credentials</h3>
+				
+				<div class="main">
+					<div class="form-left-w3l">
+						<label class="grid-label">Passport Number</label>
+						<input type="text" name="passportnumber" placeholder="Enter alphanumeric passport ID" required="">
+					</div>
+					<div class="form-right-w3ls">
+						<label class="grid-label">Passport Expiration Date</label>
+						<input name="passportex" type="date" required="">
+					</div>
+				</div>
+			</div>
+
+			<!-- Comments / Message Box -->
+			<div class="form-control-w3l">
+				<label class="grid-label">Any Special Accommodations / Remarks</label>
+				<textarea name="msg" placeholder="e.g. Wheelchair assistance, food allergies, seat layout preferences..."></textarea>
+			</div>
+			
+			<div class="btnn">
+				<input type="submit" value="Book Flight Ticket">
+			</div>
+		</form>
+	</div>
+
+	<div class="copy">
+		<p>&copy; 2026 FlightEase Airline Portal. All Rights Reserved. Designed for premium portfolio demonstrations.</p>
+	</div>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const today = new Date().toISOString().split('T')[0];
+			const depDateInput = document.querySelector('input[name="datedeparture"]');
+			const retDateInput = document.querySelector('input[name="datereturn"]');
+			const passExInput = document.querySelector('input[name="passportex"]');
+			
+			depDateInput.min = today;
+			passExInput.min = today;
+			
+			depDateInput.addEventListener('change', () => {
+				retDateInput.min = depDateInput.value;
+			});
+		});
+	</script>
+</body>
+</html>
